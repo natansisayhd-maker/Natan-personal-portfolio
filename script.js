@@ -35,3 +35,49 @@ themeSwitch.addEventListener('click',()=>{
         enableDarkmode();
     }
 })
+
+
+// CONTACT FORM FUNCTIONALITY
+
+const contactForm = document.getElementById('contact-form');
+const formStatus = document.getElementById('form-status');
+
+contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const sendButton = contactForm.querySelector('.send-btn');
+    const buttonText = sendButton.querySelector('span');
+
+    // Show loading state
+    sendButton.disabled = true;
+    buttonText.textContent = 'Sending...';
+    formStatus.textContent = '';
+
+    try {
+        const response = await fetch(contactForm.action, {
+            method: 'POST',
+            body: new FormData(contactForm),
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.ok) {
+            formStatus.textContent = 'Message sent successfully! Thank you for contacting me.';
+            formStatus.style.color = 'green';
+
+            contactForm.reset();
+        } else {
+            formStatus.textContent = 'Something went wrong. Please try again.';
+            formStatus.style.color = 'red';
+        }
+
+    } catch (error) {
+        formStatus.textContent = 'Network error. Please check your connection.';
+        formStatus.style.color = 'red';
+    }
+
+    // Restore button
+    sendButton.disabled = false;
+    buttonText.textContent = 'Send Message';
+});

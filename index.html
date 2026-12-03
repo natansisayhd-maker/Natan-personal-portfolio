@@ -93,10 +93,11 @@
     </div>
 
    </section>
-   <section id="contact" class="contact">
-        <h2 class="section-title">Contact Me</h2>
-        <form action="">
-        <div class="contact-container">
+   
+<section id="contact" class="contact">
+    <h2 class="section-title">Contact Me</h2>
+
+    <div class="contact-container">
 
         <!-- Contact Information -->
         <div class="contact-info">
@@ -170,7 +171,9 @@
         <div class="contact-form">
             <h3>Send Me a Message</h3>
 
-            <form action="#" method="POST">
+            <form id="contact-form"
+                  action="https://formspree.io/f/xeakjoow"
+                  method="POST">
 
                 <div class="input-group">
                     <label for="name">Full Name</label>
@@ -206,17 +209,18 @@
                 </div>
 
                 <button type="submit" class="send-btn">
-                    Send Message
+                    <span>Send Message</span>
                     <i class="fa-solid fa-paper-plane"></i>
                 </button>
+
+                <p id="form-status" role="status" aria-live="polite"></p>
 
             </form>
         </div>
 
     </div>
 </section>
-    </form>
-    
+
    </section>
    <footer>
     <ul class="nav-buttons">
